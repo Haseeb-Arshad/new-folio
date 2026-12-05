@@ -40,10 +40,25 @@ function BirthdayPage() {
           I hope you always see the wonderful person I see in you.
         </p>
       </section>
+      <section className="birthday-keepsakes" aria-labelledby="keepsakes-title">
+        <div className="birthday-keepsakes__intro">
+          <p className="birthday-kicker">A little something for you</p>
+          <h2 id="keepsakes-title">A whole lot of love, <em>just for you.</em></h2>
+          <p>For all the little things that make you smile, and all the beautiful days still to come.</p>
+        </div>
+        <img className="birthday-keepsakes__art" src="/images/birthday/little-bouquet.png" alt="Two little rabbits sharing a bouquet of flowers" width="1024" height="1024" loading="lazy" />
+      </section>
       <section className="birthday-together">
         <p className="birthday-kicker">For all the days ahead</p>
         <h2>Here’s to every <em>beginning.</em></h2>
         <p>To the stories still unwritten, the places we’ll discover and the ordinary moments made beautiful by sharing them with you.</p>
+      </section>
+      <section className="birthday-night" aria-labelledby="birthday-night-title">
+        <div className="birthday-night__message">
+          <p className="birthday-kicker">A wish, just for you</p>
+          <h2 id="birthday-night-title">May your world always feel <em>full of possibility.</em></h2>
+          <p>And may you never forget how much joy you bring to mine.</p>
+        </div>
       </section>
       <section className="birthday-finale">
         <span className="birthday-finale__flower" aria-hidden="true"><Photogram shape="daisy" /></span>
