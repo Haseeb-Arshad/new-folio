@@ -1,0 +1,560 @@
+/* ── Scrapbook of small joys ─────────────────────────────────────────────
+   A fixed, sweet palette of its own: these are the colourful things she
+   loves, so they keep their colours whatever the site palette is.
+   ──────────────────────────────────────────────────────────────────────── */
+
+.scrap {
+  --pink: #f4a7bb;
+  --rose: #e0718f;
+  --butter: #f8e3a0;
+  --lilac: #c9b6f2;
+  --mint: #bfe3cf;
+  --cream: #fff8ef;
+  --cocoa: #3a2430;
+  padding: clamp(4rem, 9vw, 8rem) var(--margin) clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+}
+.scrap__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  max-width: 80rem;
+  margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+}
+.scrap__board {
+  position: relative;
+  max-width: 80rem;
+  margin: 0 auto;
+  aspect-ratio: 880 / 540;
+}
+
+.scrap__piece {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  rotate: var(--r);
+  container-type: inline-size;
+  cursor: grab;
+  touch-action: auto;
+  user-select: none;
+  filter: drop-shadow(0 0.35rem 0.6rem rgb(58 36 48 / 0.16)) drop-shadow(0 0.05rem 0.1rem rgb(58 36 48 / 0.2));
+  transition:
+    rotate 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
+    translate 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
+    scale 0.3s ease,
+    filter 0.3s ease;
+}
+.scrap__piece:hover {
+  rotate: calc(var(--r) + 3deg);
+  translate: 0 -0.4rem;
+}
+.scrap__piece[data-dragging] {
+  cursor: grabbing;
+  scale: 1.07;
+  filter: drop-shadow(0 1.2rem 1.4rem rgb(58 36 48 / 0.22));
+}
+.scrap__inner {
+  aspect-ratio: var(--ratio);
+}
+:root.js .scrap__board:not([data-built]) .scrap__piece {
+  opacity: 0;
+}
+
+/* Die-cut stickers: a white border around the drawing. */
+.sticker {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0.12rem 0 0 #fff) drop-shadow(-0.12rem 0 0 #fff) drop-shadow(0 0.12rem 0 #fff)
+    drop-shadow(0 -0.12rem 0 #fff);
+}
+.sticker--twinkle {
+  animation: scrap-twinkle 2.6s ease-in-out infinite;
+}
+.sticker--flutter {
+  animation: scrap-flutter 1.6s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+.steam {
+  stroke-dasharray: 6 8;
+  animation: scrap-steam 2.4s linear infinite;
+}
+@keyframes scrap-twinkle {
+  50% {
+    scale: 0.82;
+    rotate: 12deg;
+  }
+}
+@keyframes scrap-flutter {
+  50% {
+    scale: 0.86 1;
+  }
+}
+@keyframes scrap-steam {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Washi tape */
+.piece-tape {
+  position: absolute;
+  top: -5cqi;
+  left: 50%;
+  width: 40cqi;
+  height: 11cqi;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: repeating-linear-gradient(45deg, rgb(201 182 242 / 0.8) 0 4cqi, rgb(244 167 187 / 0.8) 4cqi 8cqi);
+  z-index: 1;
+}
+
+/* Handwritten note on lined paper */
+.piece-note {
+  position: relative;
+  height: 100%;
+  padding: 14cqi 9cqi 6cqi;
+  background:
+    linear-gradient(90deg, transparent 13cqi, rgb(224 113 143 / 0.45) 13cqi 13.8cqi, transparent 13.8cqi),
+    repeating-linear-gradient(transparent 0 11.4cqi, rgb(169 205 240 / 0.6) 11.4cqi 12cqi),
+    var(--cream);
+  color: var(--cocoa);
+}
+.piece-note p {
+  margin-left: 8cqi;
+  font-family: var(--font-hand);
+  font-size: 11.6cqi;
+  line-height: 12cqi;
+}
+
+/* Cassette tape */
+.piece-cassette {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 3cqi;
+  height: 100%;
+  padding: 6cqi 7cqi 0;
+  border-radius: 5cqi;
+  background: var(--lilac);
+  box-shadow: inset 0 0 0 1.2cqi rgb(255 255 255 / 0.35);
+}
+.piece-cassette__label {
+  padding: 2.5cqi 4cqi;
+  border-radius: 2cqi;
+  background: var(--cream);
+  color: var(--cocoa);
+  font-family: var(--font-hand);
+  font-size: 8.5cqi;
+  line-height: 1;
+  white-space: nowrap;
+}
+.piece-cassette__window {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 0 12cqi;
+  border-radius: 10cqi;
+  background: #6c5aa0;
+}
+.piece-cassette__reel {
+  width: 15cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3.4cqi dotted var(--cream);
+  animation: scrap-spin 4s linear infinite paused;
+}
+.scrap__piece:hover .piece-cassette__reel {
+  animation-play-state: running;
+}
+.piece-cassette__foot {
+  height: 10cqi;
+  margin: 0 14cqi;
+  border-radius: 3cqi 3cqi 0 0;
+  background: #b3a0e8;
+}
+@keyframes scrap-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Polaroid */
+.piece-polaroid {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 6cqi 6cqi 0;
+  background: #fffdf9;
+}
+.piece-polaroid svg {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+.piece-polaroid p {
+  padding: 3cqi 0 4cqi;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 11cqi;
+  line-height: 1;
+  color: var(--cocoa);
+}
+
+/* Library card */
+.piece-library {
+  position: relative;
+  height: 100%;
+  padding: 26cqi 7cqi 6cqi;
+  border-radius: 3cqi;
+  background: #f8c6d6;
+  color: #7a2f4d;
+  overflow: hidden;
+}
+.piece-library__grid {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 20cqi;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5.6cqi, rgb(255 255 255 / 0.55) 5.6cqi 6cqi),
+    repeating-linear-gradient(0deg, transparent 0 5.6cqi, rgb(255 255 255 / 0.55) 5.6cqi 6cqi), #ef9ab6;
+}
+.piece-library__title {
+  font-size: 6cqi;
+  letter-spacing: 0.04em;
+}
+.piece-library__name {
+  margin-top: 1cqi;
+  font-family: var(--font-hand);
+  font-size: 13cqi;
+  line-height: 1;
+}
+.piece-library__due {
+  margin-top: 4cqi;
+  padding-top: 2cqi;
+  border-top: 0.6cqi solid rgb(122 47 77 / 0.35);
+  font-size: 5.4cqi;
+}
+.piece-library__stamp {
+  position: absolute;
+  right: 6cqi;
+  bottom: 8cqi;
+  padding: 1.5cqi 3cqi;
+  border: 0.9cqi solid #d6456e;
+  border-radius: 2cqi;
+  rotate: -14deg;
+  color: #d6456e;
+  font-family: var(--font-hand);
+  font-size: 8cqi;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* Vinyl record */
+.piece-vinyl {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.18), transparent 40%),
+    repeating-radial-gradient(circle, #1d1a20 0 1.2cqi, #2a2530 1.2cqi 1.8cqi);
+  animation: scrap-spin 7s linear infinite paused;
+}
+.scrap__piece:hover .piece-vinyl {
+  animation-play-state: running;
+}
+.piece-vinyl__label {
+  width: 34cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cocoa) 0 2.5cqi, var(--pink) 2.6cqi 13cqi, var(--rose) 13.1cqi);
+}
+
+/* Phone */
+.piece-phone {
+  height: 100%;
+  padding: 4cqi;
+  border-radius: 14cqi;
+  background: #241c22;
+}
+.piece-phone__screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 16cqi 8cqi 8cqi;
+  border-radius: 11cqi;
+  background: linear-gradient(180deg, #fbd3df, #d8c6f6);
+  color: var(--cocoa);
+  text-align: center;
+}
+.piece-phone__art {
+  width: 70cqi;
+  aspect-ratio: 1;
+  border-radius: 8cqi;
+  background: radial-gradient(circle at 60% 40%, #fff2cf 0 12cqi, transparent 12.5cqi), linear-gradient(160deg, #2e3566, #c77a8c);
+}
+.piece-phone__now {
+  margin-top: 8cqi;
+  font-size: 7cqi;
+  opacity: 0.7;
+}
+.piece-phone__song {
+  font-size: 10cqi;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.piece-phone__artist {
+  font-size: 8cqi;
+  opacity: 0.8;
+}
+.piece-phone__bar {
+  width: 100%;
+  height: 2cqi;
+  margin-top: auto;
+  border-radius: 2cqi;
+  background: linear-gradient(90deg, var(--cocoa) 42%, rgb(58 36 48 / 0.2) 42%);
+}
+.piece-phone__controls {
+  margin-top: 4cqi;
+  font-size: 9cqi;
+  letter-spacing: 0.1em;
+}
+
+/* Book */
+.piece-book {
+  position: relative;
+  height: 100%;
+  padding: 18cqi 12cqi 0 22cqi;
+  border-radius: 3cqi 6cqi 6cqi 3cqi;
+  background: linear-gradient(90deg, #d9658a, #ef8fae 30%, #e87da0);
+  color: #fff4f7;
+}
+.piece-book__spine {
+  position: absolute;
+  inset: 0 auto 0 8cqi;
+  width: 2cqi;
+  background: rgb(255 255 255 / 0.35);
+}
+.piece-book__title {
+  font-size: 13cqi;
+  line-height: 1.05;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+.piece-book__star {
+  display: block;
+  margin-top: 8cqi;
+  font-size: 12cqi;
+  color: var(--butter);
+}
+.piece-book__ribbon {
+  position: absolute;
+  right: 22cqi;
+  bottom: -14cqi;
+  width: 7cqi;
+  height: 22cqi;
+  background: var(--butter);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+/* Ticket */
+.piece-ticket {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 5cqi;
+  height: 100%;
+  padding: 0 6cqi 0 3cqi;
+  background: var(--butter);
+  -webkit-mask: radial-gradient(circle 4cqi at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 4cqi at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 4cqi at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 4cqi at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  color: var(--cocoa);
+}
+.piece-ticket__admit {
+  position: relative;
+  align-self: stretch;
+  width: 11cqi;
+  border-right: 0.8cqi dashed rgb(58 36 48 / 0.4);
+}
+.piece-ticket__admit span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -90deg;
+  white-space: nowrap;
+  font-size: 4.6cqi;
+  letter-spacing: 0.08em;
+}
+.piece-ticket__title {
+  font-size: 11cqi;
+  line-height: 1;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+.piece-ticket__seat {
+  margin-top: 2cqi;
+  font-family: var(--font-hand);
+  font-size: 7cqi;
+  line-height: 1;
+}
+
+/* Chat message */
+.piece-chat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4cqi;
+  padding: 5cqi 6cqi 6cqi 5cqi;
+  border-radius: 6cqi;
+  background: #fffdfb;
+  color: var(--cocoa);
+}
+.piece-chat__avatar {
+  display: grid;
+  place-items: center;
+  width: 12cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lilac);
+  color: #fff;
+  font-size: 6cqi;
+}
+.piece-chat__who {
+  font-size: 5.2cqi;
+  font-weight: 600;
+}
+.piece-chat__who span {
+  font-weight: 400;
+  opacity: 0.55;
+}
+.piece-chat__text {
+  margin-top: 1cqi;
+  font-size: 6.2cqi;
+  line-height: 1.3;
+}
+.piece-chat__react {
+  display: inline-block;
+  margin-top: 2.5cqi;
+  padding: 0.8cqi 3cqi;
+  border-radius: 6cqi;
+  background: #fde3ea;
+  color: var(--rose);
+  font-size: 4.8cqi;
+}
+
+/* To-do list */
+.piece-todo {
+  height: 100%;
+  padding: 9cqi 10cqi;
+  background: var(--mint);
+  color: var(--cocoa);
+  font-family: var(--font-hand);
+  font-size: 11cqi;
+  line-height: 1.15;
+}
+.piece-todo__head {
+  margin-bottom: 3cqi;
+  font-family: var(--font-serif);
+  font-size: 9cqi;
+  font-weight: 600;
+}
+
+/* Pressed flower in a glassine sleeve */
+.piece-pressed {
+  position: relative;
+  height: 100%;
+  padding: 10cqi;
+  background: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  box-shadow: inset 0 0 0 0.6cqi rgb(255 255 255 / 0.9);
+}
+.piece-pressed svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Envelope */
+.piece-envelope {
+  position: relative;
+  height: 100%;
+  background: #fdeee4;
+  overflow: hidden;
+}
+.piece-envelope__flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62%;
+  background: #f6dccb;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.piece-envelope__seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 20cqi;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ef7a93, #c2354f);
+  color: #fbd6de;
+  font-size: 10cqi;
+}
+
+/* Postage stamp */
+.piece-stamp {
+  height: 100%;
+  padding: 7cqi;
+  background: #fffaf3;
+  -webkit-mask: radial-gradient(circle 4cqi, transparent 96%, #000) -4cqi -4cqi / 12cqi 12cqi;
+  mask: radial-gradient(circle 4cqi, transparent 96%, #000) -4cqi -4cqi / 12cqi 12cqi;
+}
+.piece-stamp__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 4cqi;
+  border: 0.8cqi solid #7fb59a;
+}
+.piece-stamp__inner svg {
+  width: 100%;
+  flex: 1;
+}
+.piece-stamp__inner p {
+  margin-top: 3cqi;
+  font-size: 9cqi;
+  line-height: 1;
+  color: #3e6e57;
+}
+
+@media (max-width: 700px) {
+  .scrap__board {
+    aspect-ratio: 100 / 165;
+  }
+  .scrap__piece {
+    left: var(--mx);
+    top: var(--my);
+    width: var(--mw);
+    rotate: var(--mr);
+  }
+  .scrap__piece:hover {
+    rotate: calc(var(--mr) + 3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker--twinkle,
+  .sticker--flutter,
+  .steam {
+    animation: none;
+  }
+}

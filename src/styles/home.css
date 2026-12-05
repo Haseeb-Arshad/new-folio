@@ -1,0 +1,752 @@
+/* ── Intro: the first exposure ─────────────────────────────────────────── */
+
+.intro {
+  --wipe: 100%;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--deep);
+  -webkit-mask: url(/brush/wipe-out.svg) var(--wipe) 0 / 300% 100% no-repeat;
+  mask: url(/brush/wipe-out.svg) var(--wipe) 0 / 300% 100% no-repeat;
+}
+:root:not(.js) .intro,
+:root[data-intro='skip'] .intro,
+:root[data-intro='done'] .intro {
+  display: none;
+}
+:root.js[data-intro='play'] .intro {
+  animation: intro-failsafe 0.01s 7s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+.intro__inner {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  width: min(80vw, 46rem);
+}
+.intro__label {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  color: var(--graphite);
+}
+.intro__count {
+  font-size: clamp(8rem, 30vw, 26rem);
+  line-height: 0.8;
+  font-weight: 300;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--prussian);
+}
+.intro__bar {
+  display: block;
+  width: 100%;
+  height: clamp(0.5rem, 1.1vw, 0.85rem);
+  margin-top: 1.5rem;
+  background: var(--prussian);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  -webkit-mask: url(/brush/print-c.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(/brush/print-c.svg) 0 0 / 100% 100% no-repeat;
+}
+
+/* ── Hero: her name as a sun print ─────────────────────────────────────── */
+
+.hero {
+  --hero-pad: clamp(1.5rem, 5vw, 5.5rem);
+  padding: calc(var(--nav-h) + clamp(0.25rem, 1vw, 1rem)) var(--margin) 0;
+}
+.hero__print {
+  --wipe: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(84svh, 64rem);
+  display: grid;
+  align-content: end;
+  padding: var(--hero-pad);
+  padding-top: calc(var(--hero-pad) * 1.6);
+  background: var(--print);
+  color: var(--print-fg);
+  -webkit-mask:
+    url(/brush/sheet.svg) 0 0 / 100% 100% no-repeat,
+    url(/brush/wipe-in.svg) var(--wipe) 0 / 300% 100% no-repeat;
+  -webkit-mask-composite: source-in;
+  mask:
+    url(/brush/sheet.svg) 0 0 / 100% 100% no-repeat,
+    url(/brush/wipe-in.svg) var(--wipe) 0 / 300% 100% no-repeat;
+  mask-composite: intersect;
+}
+/* Uneven emulsion */
+.hero__print::after,
+.sky__print::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--mottle);
+  background-size: 700px 700px;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+/* The sun follows the pointer */
+.hero__print::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle 30rem at var(--mx, 70%) var(--my, 30%),
+    color-mix(in oklab, var(--print-fg) 18%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.hero__print[data-sun]::before {
+  opacity: 1;
+}
+
+.hero__shapes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero__shape {
+  position: absolute;
+  display: block;
+}
+/* Every flower sways a little on its own, as if there were a breeze. */
+.hero__sway {
+  display: block;
+  transform-origin: 50% 90%;
+  animation: hero-sway 6.5s ease-in-out infinite alternate;
+}
+.hero__shape:nth-child(2) .hero__sway {
+  animation-duration: 5.2s;
+  animation-delay: -2s;
+}
+.hero__shape:nth-child(3) .hero__sway {
+  animation-duration: 7.8s;
+  animation-delay: -4s;
+}
+.hero__shape:nth-child(4) .hero__sway {
+  animation-duration: 4.6s;
+  animation-delay: -1s;
+}
+.hero__shape:nth-child(5) .hero__sway {
+  animation-duration: 6s;
+  animation-delay: -3s;
+}
+@keyframes hero-sway {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+.hero__shape--bud {
+  width: clamp(3.5rem, 5.5vw, 6rem);
+  right: 4%;
+  top: 38%;
+  rotate: -18deg;
+}
+.hero__shape--leaf {
+  width: clamp(4rem, 6.5vw, 7rem);
+  right: 40%;
+  bottom: 5%;
+  rotate: 38deg;
+}
+.petals {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__sway {
+    animation: none;
+  }
+}
+.hero__shape--fern {
+  width: clamp(13rem, 30vw, 32rem);
+  right: 3%;
+  bottom: -14%;
+  rotate: -24deg;
+}
+.hero__shape--daisy {
+  width: clamp(5.5rem, 10vw, 10.5rem);
+  right: 31%;
+  top: 9%;
+  rotate: 14deg;
+}
+.hero__shape--sprig {
+  width: clamp(7rem, 13vw, 14rem);
+  right: 12%;
+  top: -7%;
+  rotate: 168deg;
+}
+
+.hero__name {
+  --chars: 5;
+  /* As big as the width allows, but short laptop screens still see the
+     whole name and tagline above the fold. */
+  font-size: min(
+    var(--display),
+    calc((100vw - var(--margin) * 2 - var(--hero-pad) * 2) / (var(--chars) * 0.62)),
+    max(4.5rem, calc((100svh - 22rem) / 1.6))
+  );
+  line-height: 0.8;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
+}
+.hero__line {
+  display: block;
+  white-space: nowrap;
+}
+.hero__line--indent {
+  padding-left: 0.62em;
+}
+.hero__char {
+  display: inline-block;
+  font-variation-settings:
+    'opsz' 144,
+    'wght' calc(540 + var(--heat) * 360),
+    'SOFT' calc(35 + var(--heat) * 65),
+    'WONK' 1;
+  text-shadow: 0 0 calc(4px + var(--heat) * 26px) color-mix(in oklab, var(--print-fg) calc(12% + var(--heat) * 38%), transparent);
+  transition: --heat 0.7s var(--ease-develop);
+}
+.hero__tagline {
+  max-width: 30ch;
+  font-size: var(--step-2);
+  line-height: 1.35;
+  color: var(--print-soft);
+}
+.hero__notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 0.75rem var(--hero-pad) 0;
+}
+
+/* Phones: a shorter sheet, and the fern moves up out from behind the text. */
+@media (max-width: 600px) {
+  .hero__print {
+    min-height: min(72svh, 36rem);
+  }
+  .hero__shape--fern {
+    width: 10.5rem;
+    left: -7%;
+    right: auto;
+    top: 12%;
+    bottom: auto;
+    rotate: 24deg;
+  }
+  .hero__shape--daisy {
+    right: 14%;
+    top: 16%;
+  }
+  .hero__shape--leaf {
+    display: none;
+  }
+  .hero__shape--bud {
+    top: 30%;
+  }
+}
+
+/* Hidden until the develop animation runs (with a failsafe if JS never does). */
+:root.js .hero:not([data-revealed]) :is(.hero__char, .hero__fade, .hero__shape) {
+  opacity: 0;
+  animation: failsafe-show 0.01s 6s forwards;
+}
+:root.js[data-intro='play'] .hero:not([data-revealed]) .hero__print {
+  --wipe: 100%;
+  animation: failsafe-wipe 0.01s 6s forwards;
+}
+@keyframes failsafe-show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes failsafe-wipe {
+  to {
+    --wipe: 0%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.js .hero:not([data-revealed]) :is(.hero__char, .hero__fade, .hero__shape) {
+    opacity: 1;
+  }
+  :root.js[data-intro='play'] .hero:not([data-revealed]) .hero__print {
+    --wipe: 0%;
+  }
+}
+
+/* ── Statement: words expose as you scroll ─────────────────────────────── */
+
+.statement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 19rem);
+  align-items: end;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  padding: clamp(6rem, 14vw, 13rem) var(--margin) clamp(5rem, 11vw, 10rem);
+}
+.statement__text {
+  max-width: 21ch;
+  font-size: clamp(2rem, 0.9rem + 3.9vw, 4.75rem);
+  line-height: 1.07;
+  font-weight: 380;
+  font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 0;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.statement__word {
+  color: color-mix(in oklab, var(--accent) calc(var(--e) * 100%), var(--sensitizer));
+}
+.statement__side {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+.statement__portrait {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  rotate: 2.5deg;
+}
+
+@media (max-width: 760px) {
+  .statement {
+    grid-template-columns: 1fr;
+  }
+  .statement__side {
+    width: min(70%, 17rem);
+    justify-self: end;
+  }
+}
+
+/* ── Clothesline: selected work ────────────────────────────────────────── */
+
+.line {
+  --print-h: clamp(15rem, 50vh, 32rem);
+  position: relative;
+  padding-block: clamp(3rem, 7vw, 5rem);
+  overflow: clip;
+}
+.line__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding-inline: var(--margin);
+}
+.line__all-link {
+  margin-left: auto;
+}
+.line__viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.line__viewport::-webkit-scrollbar {
+  display: none;
+}
+.line__track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: max-content;
+  padding: 3.25rem var(--margin) 2rem;
+}
+/* the string */
+.line__track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.6rem;
+  height: 8px;
+  background: var(--fg-soft);
+  -webkit-mask: url(/brush/pencil-line.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(/brush/pencil-line.svg) 0 0 / 100% 100% no-repeat;
+}
+.line__item {
+  position: relative;
+  flex: none;
+  transform-origin: 50% -0.6rem;
+  scroll-snap-align: center;
+}
+.line__item:nth-child(3n + 2) {
+  margin-top: 1.25rem;
+}
+.line__peg {
+  position: absolute;
+  left: 50%;
+  top: -1.25rem;
+  z-index: 2;
+  width: 0.7rem;
+  height: 2.3rem;
+  translate: -50% 0;
+  border-radius: 0.2rem;
+  background: linear-gradient(90deg, #b99363, #d8bb8f 45%, #a8824f);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+}
+.line__link {
+  display: grid;
+  /* A clipped box with only an aspect ratio adds nothing to min-content
+     sizing, so the width is worked out from the print's ratio instead. */
+  width: calc(var(--print-h) * var(--ratio, 0.8));
+  gap: 0.35rem;
+  text-decoration: none;
+  rotate: var(--tilt);
+  transform-origin: 50% 0;
+}
+.line__link .print {
+  width: 100%;
+  height: auto;
+}
+.line__title {
+  margin-top: 0.75rem;
+  font-size: var(--step-2);
+  line-height: 1.1;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 36, 'SOFT' 100, 'WONK' 1;
+  color: var(--accent);
+}
+.line__meta {
+  font-size: 1.4rem;
+}
+.line__item--end {
+  align-self: center;
+}
+.line__more {
+  display: grid;
+  gap: 0.4rem;
+  place-content: center;
+  width: clamp(12rem, 20vw, 17rem);
+  aspect-ratio: 4 / 5;
+  padding: 1.5rem;
+  border: 1.5px dashed var(--line-strong);
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+.line__more:hover {
+  border-color: var(--accent);
+}
+.line__more-title {
+  font-size: var(--step-3);
+  line-height: 1;
+  font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 1;
+  color: var(--accent);
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .line {
+    height: 100svh;
+    min-height: 40rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: calc(var(--nav-h) + 1rem) 2rem;
+  }
+  .line__viewport {
+    overflow: clip;
+    scroll-snap-type: none;
+  }
+}
+
+/* ── Sun print maker ───────────────────────────────────────────────────── */
+
+.maker {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(5rem, 11vw, 10rem) var(--margin) clamp(4rem, 9vw, 8rem);
+}
+.maker__intro {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 46rem;
+}
+.maker__lede {
+  max-width: 44ch;
+  font-size: var(--step-1);
+  color: var(--fg-soft);
+}
+.maker__studio {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.maker__tray {
+  display: grid;
+  grid-template-columns: repeat(2, 4.9rem);
+  gap: 0.5rem;
+}
+.maker__pick {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.6rem 0.3rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+.maker__pick:hover {
+  border-color: var(--line-strong);
+}
+.maker__pick svg {
+  width: 2.7rem;
+  height: 2.7rem;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.18));
+  transition: rotate 0.5s var(--ease-develop), scale 0.5s var(--ease-develop);
+}
+.maker__pick:hover svg {
+  rotate: -8deg;
+  scale: 1.08;
+}
+.maker__pick:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.maker__pick:disabled svg {
+  rotate: 0deg;
+  scale: 1;
+}
+
+.maker__sheet {
+  --sheet: var(--sensitizer);
+  --sil: var(--sensitizer);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--sheet);
+  -webkit-mask: url(/brush/sheet.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(/brush/sheet.svg) 0 0 / 100% 100% no-repeat;
+}
+.maker__sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image: var(--mottle);
+  background-size: 600px 600px;
+  opacity: 0.45;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.maker__silhouettes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--sil);
+}
+.maker__object {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  z-index: 2;
+  width: calc(var(--s) * 14.375%);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  translate: -50% -50%;
+  rotate: var(--r);
+  cursor: grab;
+  touch-action: none;
+}
+.maker__object:active {
+  cursor: grabbing;
+}
+.maker__object:disabled {
+  cursor: default;
+}
+.maker__object:focus-visible {
+  outline: 2px dashed var(--deep);
+  outline-offset: 2px;
+}
+.maker__object-inner,
+.maker__object svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.maker__object svg {
+  filter: drop-shadow(0 0.45rem 0.5rem rgb(25 35 20 / 0.3));
+  transition: filter 0.3s, scale 0.3s var(--ease-develop);
+}
+.maker__object[data-selected] svg {
+  filter: drop-shadow(0 0.9rem 0.9rem rgb(25 35 20 / 0.32));
+  scale: 1.03;
+}
+.maker__sun {
+  position: absolute;
+  inset: -25%;
+  z-index: 4;
+  background: radial-gradient(circle at 50% 45%, rgb(255 246 214 / 0.6), transparent 50%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.maker__wash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: 60%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 3px solid rgb(255 255 255 / 0.55);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.maker__empty {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  font-size: var(--step-1);
+  color: var(--deep);
+  pointer-events: none;
+}
+.maker__caption {
+  position: absolute;
+  left: 5%;
+  bottom: 5%;
+  z-index: 5;
+  color: var(--paper);
+  opacity: 0;
+  animation: caption-in 1.2s 0.2s var(--ease-develop) forwards;
+}
+@keyframes caption-in {
+  to {
+    opacity: 0.9;
+  }
+}
+.maker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-left: calc(9.8rem + 0.5rem + clamp(1rem, 2.5vw, 2rem));
+}
+
+@media (max-width: 760px) {
+  .maker__studio {
+    grid-template-columns: 1fr;
+  }
+  .maker__tray {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    order: 2;
+  }
+  .maker__actions {
+    padding-left: 0;
+  }
+}
+
+/* ── Sky over her city (closing print) ─────────────────────────────────── */
+
+.sky {
+  padding: 0 var(--margin) clamp(2rem, 5vw, 4rem);
+}
+.sky__print {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding: clamp(3rem, 7vw, 6.5rem) clamp(1.75rem, 6vw, 6rem);
+  background: var(--print);
+  color: var(--print-fg);
+  -webkit-mask: url(/brush/sheet.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(/brush/sheet.svg) 0 0 / 100% 100% no-repeat;
+}
+.sky__title {
+  max-width: 13ch;
+  font-size: clamp(2.75rem, 1.2rem + 5.2vw, 7rem);
+  line-height: 0.92;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+}
+.sky__lede {
+  max-width: 34ch;
+  margin-top: 1.4rem;
+  font-size: var(--step-1);
+  color: var(--print-soft);
+}
+.sky__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-top: 2.25rem;
+  font-size: var(--step-1);
+}
+.sky__links a {
+  color: var(--print-fg);
+}
+.sky__arc {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sky__path {
+  fill: none;
+  stroke: color-mix(in oklab, var(--print-fg) 55%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.sky__horizon {
+  stroke: var(--print-fg);
+  stroke-width: 1.5;
+}
+.sky__sun {
+  fill: var(--sensitizer);
+  filter: drop-shadow(0 0 14px color-mix(in oklab, var(--sensitizer) 70%, transparent));
+}
+.sky__label {
+  font-family: var(--font-hand);
+  font-size: 26px;
+  fill: var(--print-fg);
+  opacity: 0.8;
+}
+
+@media (max-width: 860px) {
+  .sky__print {
+    grid-template-columns: 1fr;
+  }
+  .sky__arc {
+    max-width: 26rem;
+  }
+}

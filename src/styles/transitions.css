@@ -1,0 +1,68 @@
+/* ────────────────────────────────────────────────────────────────────────
+   Page transitions (View Transitions API, started by TanStack Router).
+   A blue brushstroke sweeps across: the old page is brushed away, the new
+   page is brushed in behind it. The clicked print morphs into the cover.
+   Browsers without support simply navigate.
+   ──────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition-type(page)::view-transition-group(root) {
+    background: var(--prussian);
+    animation: none;
+  }
+  html:active-view-transition-type(page)::view-transition-old(root) {
+    mix-blend-mode: normal;
+    -webkit-mask: url(/brush/wipe-out.svg) 100% 0 / 300% 100% no-repeat;
+    mask: url(/brush/wipe-out.svg) 100% 0 / 300% 100% no-repeat;
+    animation: vt-brush 0.95s var(--ease-brush) both;
+  }
+  html:active-view-transition-type(page)::view-transition-new(root) {
+    mix-blend-mode: normal;
+    -webkit-mask: url(/brush/wipe-in.svg) 100% 0 / 300% 100% no-repeat;
+    mask: url(/brush/wipe-in.svg) 100% 0 / 300% 100% no-repeat;
+    animation: vt-brush 0.95s 0.24s var(--ease-brush) both;
+  }
+
+  ::view-transition-group(print-active) {
+    animation-duration: 1s;
+    animation-timing-function: var(--ease-brush);
+  }
+  ::view-transition-old(print-active),
+  ::view-transition-new(print-active) {
+    animation-duration: 0.6s;
+    height: 100%;
+    object-fit: cover;
+  }
+  ::view-transition-group(site-nav) {
+    animation-duration: 0.6s;
+  }
+
+  /* The negative theme spreads like sunlight from the toggle. */
+  html:active-view-transition-type(theme)::view-transition-old(root) {
+    animation: none;
+  }
+  html:active-view-transition-type(theme)::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: vt-sun 0.9s var(--ease-develop) both;
+  }
+}
+
+@keyframes vt-brush {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+
+@keyframes vt-sun {
+  from {
+    clip-path: circle(0 at var(--vt-x, 90%) var(--vt-y, 2rem));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 90%) var(--vt-y, 2rem));
+  }
+}

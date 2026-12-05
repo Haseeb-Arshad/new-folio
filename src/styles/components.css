@@ -1,0 +1,699 @@
+/* ── Type roles ─────────────────────────────────────────────────────────── */
+
+.pencil {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--fg-soft);
+  font-variation-settings: normal;
+}
+
+.section-title {
+  font-size: var(--step-4);
+  line-height: 1;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 96, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+.page-title {
+  font-size: clamp(4rem, 1.5rem + 9vw, 11rem);
+  line-height: 0.85;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.035em;
+  color: var(--accent);
+}
+
+.text-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    text-decoration-thickness 0.3s,
+    text-underline-offset 0.3s;
+}
+.text-link:hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* A hand-drawn pencil rule that takes the current text colour. */
+.rule {
+  position: relative;
+}
+.rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: var(--line-strong);
+  -webkit-mask: url(/brush/pencil-line.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(/brush/pencil-line.svg) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* ── Buttons and chips ──────────────────────────────────────────────────── */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--step-0);
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    border-color 0.35s,
+    scale 0.35s var(--ease-develop);
+}
+.button:hover {
+  background: color-mix(in oklab, var(--accent) 9%, transparent);
+}
+.button:active {
+  scale: 0.97;
+}
+.button--solid {
+  background: var(--accent);
+  color: var(--bg);
+}
+.button--solid:hover {
+  background: color-mix(in oklab, var(--accent) 86%, var(--bg));
+}
+.button--paper {
+  border-color: var(--print-fg);
+  background: var(--print-fg);
+  color: var(--print);
+}
+.button--paper:hover {
+  background: color-mix(in oklab, var(--print-fg) 88%, var(--print));
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  scale: 1;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--step--1);
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.chip:hover {
+  border-color: currentColor;
+}
+.chip[data-status='active'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* ── Prints: cyanotype images with brushed edges ───────────────────────── */
+
+.print {
+  position: relative;
+  overflow: hidden;
+  background: var(--print);
+  -webkit-mask: url(/brush/print-a.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(/brush/print-a.svg) 0 0 / 100% 100% no-repeat;
+}
+.print--b {
+  -webkit-mask-image: url(/brush/print-b.svg);
+  mask-image: url(/brush/print-b.svg);
+}
+.print--c {
+  -webkit-mask-image: url(/brush/print-c.svg);
+  mask-image: url(/brush/print-c.svg);
+}
+.print img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.print__cyan {
+  filter: var(--cyan-filter);
+}
+.print__color {
+  --lr: 0px;
+  -webkit-mask-image: radial-gradient(circle var(--lr) at var(--lx, 50%) var(--ly, 50%), #000 40%, transparent 100%);
+  mask-image: radial-gradient(circle var(--lr) at var(--lx, 50%) var(--ly, 50%), #000 40%, transparent 100%);
+  transition: --lr 0.8s var(--ease-develop);
+}
+@media (hover: hover) {
+  .print:hover .print__color {
+    --lr: clamp(7rem, 13vw, 12rem);
+  }
+}
+.print[data-lit] .print__color {
+  --lr: 150vmax;
+  transition-duration: 1.6s;
+}
+
+/* Images that develop from cyanotype to full colour, brushed on like a wash. */
+.develop {
+  position: relative;
+  overflow: hidden;
+  background: var(--print);
+}
+.develop--brushed {
+  -webkit-mask: url(/brush/sheet.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(/brush/sheet.svg) 0 0 / 100% 100% no-repeat;
+}
+.develop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.develop__cyan {
+  filter: var(--cyan-filter);
+}
+.develop__color {
+  --wipe: 100%;
+  -webkit-mask: url(/brush/wipe-in.svg) var(--wipe) 0 / 300% 100% no-repeat;
+  mask: url(/brush/wipe-in.svg) var(--wipe) 0 / 300% 100% no-repeat;
+  transition: --wipe 1.8s var(--ease-brush);
+}
+.develop[data-developed] .develop__color {
+  --wipe: 0%;
+}
+
+.photogram {
+  fill: var(--print-fg);
+  opacity: 0.88;
+  filter: url(#photogram);
+  overflow: visible;
+}
+
+/* ── Navigation ─────────────────────────────────────────────────────────── */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 0 var(--margin);
+  background: color-mix(in oklab, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    translate 0.6s var(--ease-develop),
+    background-color 0.5s;
+  view-transition-name: site-nav;
+}
+.nav[data-hidden] {
+  translate: 0 -105%;
+}
+.nav__name {
+  margin-right: auto;
+  font-size: var(--step-1);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 30, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav__menu {
+  display: flex;
+  gap: clamp(0.9rem, 2.4vw, 2rem);
+}
+.nav__link {
+  position: relative;
+  text-decoration: none;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1em;
+  height: 1.5px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale 0.5s var(--ease-develop);
+}
+.nav__link:hover::after,
+.nav__link[data-status='active']::after {
+  scale: 1 1;
+  transform-origin: left;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--step--1);
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+.theme-toggle:hover {
+  border-color: currentColor;
+}
+.theme-toggle__dot {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transition: rotate 0.6s var(--ease-develop);
+}
+.theme-toggle[aria-pressed='true'] .theme-toggle__dot {
+  rotate: 180deg;
+}
+
+.nav__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Music: a pill of dots that wakes up on hover and dances while playing. */
+.music {
+  position: relative;
+  display: flex;
+}
+.music__pill {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.music__pill:hover {
+  border-color: currentColor;
+  scale: 1.06;
+}
+.music__pill:active {
+  scale: 0.94;
+}
+.music__pill[aria-pressed='true'] {
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+}
+.music__dots {
+  display: block;
+}
+.music__pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+  animation: music-pulse 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes music-pulse {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.6 1.9;
+  }
+}
+.music__hint {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: -0.25rem;
+  padding: 0.25rem 0.7rem 0.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: music-hint 5s ease both;
+}
+.music__hint::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  right: 1.3rem;
+  border: 6px solid transparent;
+  border-bottom-color: var(--accent);
+}
+@keyframes music-hint {
+  0% {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  10%,
+  85% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A glassy cube of palettes, turning slowly. Click for the next palette. */
+.cube {
+  --s: 1.05rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 120px;
+}
+.cube__stage {
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  transition: scale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.cube:hover .cube__stage {
+  scale: 1.18;
+}
+.cube:active .cube__stage {
+  scale: 0.9;
+}
+.cube__spin {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: cube-spin 14s linear infinite;
+}
+.cube:hover .cube__spin {
+  animation-duration: 4s;
+}
+.cube__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  opacity: 0.86;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.6);
+  backface-visibility: visible;
+}
+.cube__face--front {
+  transform: translateZ(calc(var(--s) / 2));
+}
+.cube__face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+}
+.cube__face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+}
+.cube__face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+}
+.cube__face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+}
+.cube__face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+}
+@keyframes cube-spin {
+  from {
+    transform: rotateX(-24deg) rotateY(0deg) rotateZ(8deg);
+  }
+  to {
+    transform: rotateX(-24deg) rotateY(360deg) rotateZ(8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube__spin {
+    animation: none;
+    transform: rotateX(-24deg) rotateY(38deg);
+  }
+}
+
+/* Palette swatches (footer) */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--step--1);
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+.swatch:hover,
+.swatch[aria-checked='true'] {
+  border-color: currentColor;
+}
+.swatch__dot {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+.swatch[aria-checked='true'] .swatch__dot {
+  outline: 1.5px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .theme-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .theme-toggle {
+    padding: 0.35rem;
+  }
+  .nav__name {
+    font-size: var(--step-0);
+  }
+  .nav__tools .cube,
+  .nav__tools .theme-toggle {
+    display: none;
+  }
+  .nav__menu {
+    gap: 0.9rem;
+  }
+}
+
+/* ── Cursor label ───────────────────────────────────────────────────────── */
+
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+.cursor__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: 1rem 0.9rem;
+  padding: 0.15rem 0.75rem 0.25rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--deep);
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px -10px rgb(15 39 102 / 0.45);
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: 0 0;
+  transition:
+    opacity 0.25s,
+    scale 0.4s var(--ease-develop);
+}
+.cursor__label:empty {
+  display: none;
+}
+.cursor[data-active] .cursor__label {
+  opacity: 1;
+  scale: 1;
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .cursor {
+    display: none;
+  }
+}
+
+/* ── Paper grain ────────────────────────────────────────────────────────── */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background-image: var(--noise);
+  opacity: 0.06;
+}
+:root[data-theme='negative'] .grain {
+  opacity: 0.12;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+
+.footer {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(3rem, 7vw, 6rem) var(--margin) 1.5rem;
+  overflow: hidden;
+}
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  font-size: var(--step-2);
+}
+.footer__links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.footer__top {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+.footer__mark {
+  line-height: 0.82;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+.footer__mark span {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 16vw;
+}
+.footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  font-size: var(--step--1);
+  color: var(--fg-soft);
+}
+
+/* ── Birthday ───────────────────────────────────────────────────────────── */
+
+.bday {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 60;
+  translate: -50% 0;
+  max-width: calc(100vw - 2rem);
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: var(--prussian);
+  color: var(--paper);
+  font-size: var(--step--1);
+  text-align: center;
+  box-shadow: 0 12px 30px -12px rgb(15 39 102 / 0.6);
+  animation: bday-in 0.9s 1.5s var(--ease-develop) both;
+}
+.bday__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+@keyframes bday-in {
+  from {
+    opacity: 0;
+    translate: -50% 1.5rem;
+  }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.footer__start {
+  display: grid;
+  gap: 1.75rem;
+}
+.footer__paint {
+  display: grid;
+  gap: 0.6rem;
+}
+.footer__paint-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
