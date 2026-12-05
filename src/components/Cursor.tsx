@@ -19,6 +19,7 @@ export function Cursor() {
     const yTo = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3.out' })
 
     const onMove = (e: PointerEvent) => {
+      el.dataset.visible = ''
       xTo(e.clientX)
       yTo(e.clientY)
       const target = (e.target as Element | null)?.closest?.('[data-cursor]')
@@ -29,6 +30,7 @@ export function Cursor() {
       }
     }
     const onLeave = () => {
+      delete el.dataset.visible
       current.current = null
       setLabel(null)
     }
@@ -48,6 +50,7 @@ export function Cursor() {
 
   return (
     <div ref={ref} className="cursor" data-active={label ? '' : undefined} aria-hidden="true">
+      <span className="cursor__halo" />
       <span className="cursor__label">{label}</span>
     </div>
   )

@@ -27,10 +27,10 @@
 
 :root {
   /* Palette: Rose is the default. Keep in step with src/lib/palettes.ts. */
-  --ink: #b84f74; /* the print */
+  --ink: #bf6988; /* the print */
   --deep: #4f1d38; /* shadows, body text on paper */
-  --paper: #fdf4f5; /* blush cotton paper */
-  --mist: #f8d6e1; /* quiet text on the print */
+  --paper: #fff7f8; /* blush cotton paper */
+  --mist: #ffe5ed; /* quiet text on the print */
   --sensitizer: #f4cdb0; /* unexposed emulsion */
   --night: #2a1020; /* the night theme */
   --graphite: color-mix(in oklab, var(--deep) 62%, #8a8a8a); /* pencil notes */
@@ -52,7 +52,8 @@
   --cyan-filter: var(--tone);
 
   /* Type */
-  --font-serif: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-serif: 'Cormorant Garamond Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'DM Sans Variable', 'Segoe UI', system-ui, sans-serif;
   --font-hand: 'Reenie Beanie', 'Bradley Hand', 'Segoe Print', cursive;
 
   /* A classic scale on an 18px body: 15 · 18 · 21 · 28 · 40 · 64 · 84 */

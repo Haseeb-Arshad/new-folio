@@ -36,6 +36,7 @@
   color: var(--graphite);
 }
 .intro__count {
+  font-family: var(--font-serif);
   font-size: clamp(8rem, 30vw, 26rem);
   line-height: 0.8;
   font-weight: 300;
@@ -197,6 +198,7 @@
 }
 
 .hero__name {
+  font-family: 'Fraunces Variable', Georgia, serif;
   --chars: 5;
   /* As big as the width allows, but short laptop screens still see the
      whole name and tagline above the fold. */
@@ -239,6 +241,9 @@
   justify-content: space-between;
   gap: 0.25rem 2rem;
   padding: 0.75rem var(--hero-pad) 0;
+}
+.hero__notes .text-link {
+  font-weight: 600;
 }
 
 /* Phones: a shorter sheet, and the fern moves up out from behind the text. */
@@ -304,6 +309,7 @@
   padding: clamp(6rem, 14vw, 13rem) var(--margin) clamp(5rem, 11vw, 10rem);
 }
 .statement__text {
+  font-family: 'Fraunces Variable', Georgia, serif;
   max-width: 21ch;
   font-size: clamp(2rem, 0.9rem + 3.9vw, 4.75rem);
   line-height: 1.07;
@@ -420,6 +426,7 @@
   height: auto;
 }
 .line__title {
+  font-family: var(--font-serif);
   margin-top: 0.75rem;
   font-size: var(--step-2);
   line-height: 1.1;
@@ -449,6 +456,7 @@
   border-color: var(--accent);
 }
 .line__more-title {
+  font-family: var(--font-serif);
   font-size: var(--step-3);
   line-height: 1;
   font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 1;
@@ -476,6 +484,7 @@
   display: grid;
   gap: clamp(1.5rem, 3vw, 2.5rem);
   padding: clamp(5rem, 11vw, 10rem) var(--margin) clamp(4rem, 9vw, 8rem);
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 .maker__intro {
   display: grid;
@@ -657,6 +666,35 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   padding-left: calc(9.8rem + 0.5rem + clamp(1rem, 2.5vw, 2rem));
+}
+.maker__tools {
+  align-items: center;
+  gap: 0.5rem;
+}
+.maker__tools p {
+  flex-basis: 100%;
+  font-size: var(--step--1);
+  color: var(--fg-soft);
+}
+.maker__tools .chip {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.maker__tools .chip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.maker__process {
+  max-width: 62ch;
+  color: var(--fg-soft);
+}
+.maker__process summary {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.maker__process p {
+  margin-block: 0.5rem;
 }
 
 @media (max-width: 760px) {

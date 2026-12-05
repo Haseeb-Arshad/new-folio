@@ -79,6 +79,7 @@ function cardHtml(page) {
   .hero__name { font-size: 182px !important; margin-bottom: 18px; }
   .hero__tagline { font-size: 27px; }
   .hero__notes { padding: 12px 64px 0; }
+  .hero__notes a { display: none; }
   .hero__shape--fern { width: 330px; left: auto; top: auto; right: 4%; bottom: -15%; rotate: -24deg; }
   .hero__shape--daisy { width: 150px; right: 33%; top: 10%; }
   .hero__shape--sprig { width: 190px; right: 12%; top: -8%; }

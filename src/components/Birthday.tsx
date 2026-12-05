@@ -13,7 +13,7 @@ export function BirthdayBanner() {
     <div className="bday" role="status">
       <p>
         It’s {site.firstName}’s birthday today. Edition {age} is out.{' '}
-        <Link to="/for-you" className="bday__link">
+        <Link to="/birthday" className="bday__link">
           {site.firstName}, there’s a letter for you
         </Link>
       </p>

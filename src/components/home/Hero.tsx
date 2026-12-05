@@ -212,7 +212,7 @@ export function Hero({ ready }: { ready: boolean }) {
         <p className="hero__tagline hero__fade">{site.tagline}</p>
       </div>
       <div className="hero__notes">
-        <p className="pencil hero__fade">a little world of lovely things</p>
+        <a href="#sun-print" className="text-link">Make a sun print</a>
         <p className="pencil hero__fade">pressed in petals and light, edition {age}</p>
       </div>
     </section>

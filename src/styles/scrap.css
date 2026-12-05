@@ -341,6 +341,7 @@
   background: rgb(255 255 255 / 0.35);
 }
 .piece-book__title {
+  font-family: var(--font-serif);
   font-size: 13cqi;
   line-height: 1.05;
   font-weight: 600;
@@ -394,6 +395,7 @@
   letter-spacing: 0.08em;
 }
 .piece-ticket__title {
+  font-family: var(--font-serif);
   font-size: 11cqi;
   line-height: 1;
   font-weight: 600;

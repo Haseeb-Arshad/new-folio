@@ -77,9 +77,8 @@ export function Clothesline() {
     <section ref={section} className="line" aria-labelledby="work-title">
       <div className="line__head">
         <h2 id="work-title" className="section-title">
-          Things I love
+          Books, songs & small discoveries
         </h2>
-        <p className="pencil line__aside">pinned up like little memories</p>
         <Link to="/collection" className="text-link line__all-link">
           The whole collection ({collection.length})
         </Link>

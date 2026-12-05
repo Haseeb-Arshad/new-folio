@@ -23,6 +23,10 @@ function About() {
 
   return (
     <article className="about" aria-labelledby="about-title">
+      <div className="about__drift" aria-hidden="true">
+        <span className="about__butterfly"><i /><i /></span>
+        {Array.from({ length: 9 }, (_, i) => <span className={`about__petal about__petal--${i + 1}`} key={i} />)}
+      </div>
       <h1 id="about-title" className="page-title">
         About
       </h1>
@@ -52,8 +56,8 @@ function About() {
         </h2>
         <dl className="now">
           {about.now.map((item) => (
-            <div key={item.label} className="rule">
-              <dt>{item.label.toLowerCase()}</dt>
+            <div key={item.label}>
+              <dt>{item.label}</dt>
               <dd>{item.value}</dd>
             </div>
           ))}
@@ -62,14 +66,14 @@ function About() {
 
       <section className="about__section" aria-labelledby="questions-title">
         <h2 id="questions-title" className="section-title">
-          Small wonders
+          Questions I keep coming back to
         </h2>
         <div className="questions">
           {about.questions.map((item) => (
-            <details key={item.q} className="question rule">
-              <summary>{item.q}</summary>
+            <article key={item.q} className="wonder-card">
+              <h3>{item.q}</h3>
               <p>{item.a}</p>
-            </details>
+            </article>
           ))}
         </div>
       </section>
@@ -78,7 +82,7 @@ function About() {
         <h2 id="loves-title" className="section-title">
           Little loves
         </h2>
-        <ul className="tools">
+        <ul className="tools about__loves">
           {about.loves.map((thing) => (
             <li key={thing}>{thing}</li>
           ))}
@@ -86,7 +90,7 @@ function About() {
       </section>
 
       <div className="about__cta">
-        <p>The books, songs and films that stayed with me long after the ending.</p>
+        <p>Browse the books, music, films and science in the collection.</p>
         <Link to="/collection" className="button button--solid">
           Open my collection
         </Link>

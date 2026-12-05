@@ -11,7 +11,7 @@
 
 type Note = [step: number, midi: number, length: number]
 
-const BPM = 72
+const BPM = 62
 const STEP = 60 / BPM / 2 // one eighth note, in seconds
 const BAR = 8 // eighth notes per bar
 
@@ -99,8 +99,8 @@ class Lullaby {
     // A music-box tine: a pure tone, a quiet octave and a faint inharmonic shimmer.
     const partials: [number, number, number][] = [
       [1, 1, 1.6],
-      [2, 0.28, 0.7],
-      [4.2, 0.07, 0.25],
+      [2, 0.12, 1.2],
+      [3, 0.025, 0.5],
     ]
     for (const [mult, amp, decay] of partials) {
       const osc = this.ctx.createOscillator()
@@ -109,7 +109,7 @@ class Lullaby {
       osc.frequency.value = f * mult
       const end = t + Math.max(decay, len * STEP) + 0.4
       g.gain.setValueAtTime(0, t)
-      g.gain.linearRampToValueAtTime(vel * amp, t + 0.006)
+      g.gain.linearRampToValueAtTime(vel * amp, t + 0.035)
       g.gain.exponentialRampToValueAtTime(0.0001, t + decay + len * STEP * 0.6)
       osc.connect(g)
       g.connect(this.out)
@@ -169,7 +169,7 @@ class Lullaby {
     }
     if (pos === 4) this.bass(BASS[bar] + 7, t, STEP * 4)
     // A gentle arpeggio, one octave up, on the off-beats.
-    if (pos % 2 === 1) this.bell(chord[(pos >> 1) % chord.length] + 12, t, 1, 0.035)
+    if (pos === 3 || pos === 7) this.bell(chord[(pos >> 1) % chord.length] + 12, t, 1, 0.018)
     const lines = loop % 2 === 0 ? MELODY : ANSWER
     for (const [s, midi, len] of lines[bar]) if (s === pos) this.bell(midi, t, len, loop % 2 === 0 ? 0.16 : 0.12)
   }
@@ -214,6 +214,7 @@ class FilePlayer {
   analyser: AnalyserNode
   private audio: HTMLAudioElement
   private gain: GainNode
+  private pauseTimer: number | undefined
 
   constructor(src: string) {
     this.ctx = new AudioContext()
@@ -231,6 +232,7 @@ class FilePlayer {
   }
 
   async play() {
+    window.clearTimeout(this.pauseTimer)
     await this.ctx.resume()
     await this.audio.play()
     const now = this.ctx.currentTime
@@ -243,7 +245,7 @@ class FilePlayer {
     this.gain.gain.cancelScheduledValues(now)
     this.gain.gain.setValueAtTime(this.gain.gain.value, now)
     this.gain.gain.linearRampToValueAtTime(0, now + 0.7)
-    window.setTimeout(() => this.audio.pause(), 750)
+    this.pauseTimer = window.setTimeout(() => this.audio.pause(), 750)
   }
 }
 

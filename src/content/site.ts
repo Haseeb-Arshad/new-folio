@@ -27,30 +27,29 @@ export const site = {
   coords: { lat: 33.6844, lon: 73.0479 },
 
   /** A soft description, used in the browser tab and for search engines. */
-  role: 'collector of small wonders',
+  role: 'a sun print from Islamabad',
   /** Shown under her name and used as the search description. */
   tagline: 'Collecting small, lovely things: the last page of a good book, a song that feels like spring, the sky just before it rains.',
 
   /**
-   * The big statement on the home page. {an-age} becomes "an eighteen" /
-   * "a nineteen", so it stays true every birthday.
+   * The big statement on the home page.
    */
   statement:
-    'Hi, I’m Amna, {an-age}-year-old daydreamer from the foot of the Margalla Hills. I underline sentences, keep songs like pressed flowers and believe every ordinary day hides one small miracle, if you remember to look up.',
+    'I’m Amna, a science student in Islamabad. I underline sentences, save songs for rainy days and look up when the Margalla Hills turn blue.',
 
   portrait: {
     src: '/images/portrait.svg',
-    alt: 'A sun print of wildflowers and fern, printed in the colour of the current palette.',
+    alt: 'Silhouettes of wildflowers and a fern on sun-printed paper.',
     width: 1000,
     height: 1250,
-    caption: 'pressed petals, not a selfie',
+    caption: 'wildflowers and fern',
   },
 
   about: {
     intro: [
-      'Hello, I’m Amna. I live in Islamabad, where the hills turn blue in the evening and the first rain smells like a story starting.',
-      'I study science, so I know why the sky is blue. I still stop to look at it every single time. Knowing how something works only makes it more beautiful.',
-      'Most days you’ll find me between chapters, with a song on repeat and a cup of chai going cold beside me. This little corner is where I keep the things that made my heart feel full.',
+      'I’m Amna. From Islamabad, I watch the Margalla Hills turn blue in the evening.',
+      'Studying science gives me more reasons to look up. The same scattering that makes the sky blue gives sunsets their warm colours.',
+      'Between chapters, with a song on repeat and chai going cold beside me, I save things I want to come back to. Some of them are here.',
     ],
     /** PLACEHOLDER values: swap in what she is really reading, listening to and watching. */
     now: [
@@ -66,8 +65,8 @@ export const site = {
         a: 'Air scatters blue light far more than red. At sunset the light travels through so much air that the blue is scattered away, and only the warm colours reach you.',
       },
       {
-        q: 'Can you really print a picture with flowers?',
-        a: 'Yes. Crush petals into a little alcohol, paint the juice on paper, lay a leaf on top and leave it in the sun for days. The light fades the colour everywhere except under the leaf. It’s called an anthotype, and it’s how this site gets its colours.',
+        q: 'How does a leaf leave its shape on a sun print?',
+        a: 'A leaf shades the light-sensitive paper beneath it. After exposure and a rinse, the uncovered paper turns Prussian blue and the leaf’s silhouette stays pale. This process is called cyanotype.',
       },
       {
         q: 'How old is the starlight I can see tonight?',
@@ -86,11 +85,11 @@ export const site = {
   letterHint: 'The café where we first met (lowercase, no spaces).',
 
   /**
-   * Background music. null plays the original music-box lullaby made in code
+   * Background music. Set to null to play the original music-box lullaby made in code
    * (src/lib/music.ts). To use a song file instead, put it in /public and set
    * e.g. '/music/song.mp3'. Only use music you have the right to share.
    */
-  music: null as string | null,
+  music: '/music/relaxing-piano.mp3' as string | null,
 
   /** Your production address, used for search engines and link previews. */
   url: 'https://example.com',

@@ -60,9 +60,6 @@ Edit `src/content/site.ts`.
 - Set `url` to the real address once the site is live (it is used for search
   engines and link previews).
 
-The statement uses `{an-age}`, which becomes "an eighteen" or "a nineteen" so
-the sentence stays correct every year.
-
 There is no email, Instagram or contact form on purpose.
 
 ### 2. Her collection
@@ -73,8 +70,10 @@ The eight entries there are **well-loved placeholders**: swap them for her
 real favourites and rewrite the notes in her words. The filters (Books, Music,
 Films, Science) only show kinds that have something in them.
 
-The cover pictures are original abstract prints made for this site, not real
-book or album covers. To use your own, put images in
+The collection mixes abstract prints with photographs. The photographs are
+illustrative rather than official covers. They are by Dmytro Bukhantsov
+(book and flowers), Dima Zimakov (piano), Sophie Gerrie (night sky), and
+Denise Jans (cinema), sourced from Unsplash. To use your own, put images in
 `public/images/collection/<slug>/` (JPEG or WebP, about 2000 px on the long
 edge) and keep `width` and `height` close to the real proportions.
 
@@ -137,3 +136,8 @@ With "reduce motion" turned on, the intro, smooth scrolling, page brush and
 develop animations are skipped and content appears straight away. The
 "Negative" button in the navigation swaps the two inks for a dark theme.
 # new-folio
+
+The background recording is “Relaxing Piano” by Clavier-Music, sourced from
+https://pixabay.com/music/modern-classical-relaxing-piano-201831/ under the
+Pixabay Content License. Set `site.music` to another local recording or `null`
+for the generated lullaby.

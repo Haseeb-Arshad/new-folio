@@ -25,7 +25,7 @@ export type Palette = {
 }
 
 export const palettes: Palette[] = [
-  { id: 'rose', label: 'Rose', ink: '#b84f74', deep: '#4f1d38', paper: '#fdf4f5', mist: '#f8d6e1', sensitizer: '#f4cdb0', night: '#2a1020' },
+  { id: 'rose', label: 'Rose', ink: '#bf6988', deep: '#4f1d38', paper: '#fff7f8', mist: '#ffe5ed', sensitizer: '#f4cdb0', night: '#2a1020' },
   { id: 'lilac', label: 'Lilac', ink: '#6f58a8', deep: '#2d2250', paper: '#f8f5fc', mist: '#ddd3f4', sensitizer: '#efd9b2', night: '#18122c' },
   { id: 'apricot', label: 'Apricot', ink: '#b35a3d', deep: '#4b2216', paper: '#fff6ef', mist: '#f9d8c6', sensitizer: '#f3e0a8', night: '#28130c' },
   { id: 'cyan', label: 'Cyanotype', ink: '#1a3c8f', deep: '#0f2766', paper: '#f3f5f2', mist: '#c9d4ee', sensitizer: '#d4d99a', night: '#0b1d4d' },

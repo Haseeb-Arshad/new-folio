@@ -80,10 +80,10 @@ function CollectionIndex() {
     <section className="work" aria-labelledby="work-title">
       <div className="work__head">
         <h1 id="work-title" className="page-title">
-          Collection
+          A scrapbook of small joys
         </h1>
         <p className="pencil">
-          {numberToWords(collection.length)} little loves, {span}
+          {numberToWords(collection.length)} things to come back to, {span}
         </p>
       </div>
 

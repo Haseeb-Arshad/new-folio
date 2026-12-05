@@ -89,6 +89,7 @@ export function SunPrintMaker() {
   const remove = (id: number) => {
     const item = items.find((i) => i.id === id)
     setItems((list) => list.filter((i) => i.id !== id))
+    setSelected((current) => current === id ? null : current)
     if (item) setAnnounce(`${shapeByKey[item.key].label} removed.`)
   }
 
@@ -264,17 +265,16 @@ export function SunPrintMaker() {
   }
 
   const busy = phase !== 'arrange'
+  const selectedItem = items.find((item) => item.id === selected)
 
   return (
-    <section className="maker" aria-labelledby="maker-title">
+    <section id="sun-print" className="maker" aria-labelledby="maker-title" tabIndex={-1}>
       <div className="maker__intro">
         <h2 id="maker-title" className="section-title">
-          {birthday ? `Make ${site.firstName} a birthday print` : 'Make a petal print'}
+          {birthday ? `Make ${site.firstName} a birthday print` : 'Make a sun print'}
         </h2>
         <p className="maker__lede">
-          Lay a few treasures on the paper and let the sun do its quiet magic. Drag to move,{' '}
-          <span className="for-mouse">double-click</span>
-          <span className="for-touch">double-tap</span> to turn.
+          Add a leaf, flower or star from the tray. Drag it into place, then expose the paper to reveal a silhouette you can download.
         </p>
       </div>
 
@@ -357,14 +357,40 @@ export function SunPrintMaker() {
         </div>
       </div>
 
+      {phase === 'arrange' && (
+        <div className="maker__actions maker__tools" role="group" aria-label="Edit an object on the paper">
+          <p>{selectedItem ? `${shapeByKey[selectedItem.key].label} selected` : 'Select an object on the paper to edit it.'}</p>
+          <button type="button" className="chip" disabled={!selectedItem} onClick={() => {
+            if (selectedItem) update(selectedItem.id, { rot: selectedItem.rot + 30 })
+          }}>
+            Rotate
+          </button>
+          <button type="button" className="chip" disabled={!selectedItem || selectedItem.s >= 2.2} onClick={() => {
+            if (selectedItem) update(selectedItem.id, { s: Math.min(2.2, selectedItem.s + 0.1) })
+          }}>
+            Enlarge
+          </button>
+          <button type="button" className="chip" disabled={!selectedItem || selectedItem.s <= 0.4} onClick={() => {
+            if (selectedItem) update(selectedItem.id, { s: Math.max(0.4, selectedItem.s - 0.1) })
+          }}>
+            Shrink
+          </button>
+          <button type="button" className="chip" disabled={!selectedItem} onClick={() => {
+            if (selectedItem) remove(selectedItem.id)
+          }}>
+            Remove
+          </button>
+        </div>
+      )}
+
       <div className="maker__actions">
         {phase === 'done' ? (
           <>
             <button type="button" className="button button--solid" onClick={save}>
-              Save image
+              Download PNG
             </button>
             <button type="button" className="button" onClick={rearrange}>
-              Make another
+              Edit this print
             </button>
           </>
         ) : (
@@ -372,12 +398,24 @@ export function SunPrintMaker() {
             <button type="button" className="button button--solid" onClick={expose} disabled={busy || items.length === 0}>
               {phase === 'exposing' ? 'Exposing…' : 'Expose print'}
             </button>
-            <button type="button" className="button" onClick={() => setItems([])} disabled={busy || items.length === 0}>
+            <button type="button" className="button" onClick={() => {
+              setItems([])
+              setSelected(null)
+              setAnnounce('Paper cleared.')
+            }} disabled={busy || items.length === 0}>
               Clear paper
             </button>
           </>
         )}
       </div>
+      <details className="maker__process">
+        <summary>How a real sun print works</summary>
+        <p>
+          In a cyanotype, a leaf blocks UV light from reaching the coated paper beneath it. After a water rinse,
+          the exposed areas turn Prussian blue and the leaf leaves a pale silhouette.
+        </p>
+        <a href="https://www.kew.org/read-and-watch/cyanotype-photography" className="text-link">See Kew’s guide to cyanotypes</a>
+      </details>
       <p className="visually-hidden" aria-live="polite">
         {announce}
       </p>

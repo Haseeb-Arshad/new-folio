@@ -40,7 +40,14 @@ export type Item = {
   gallery: Img[]
 }
 
-const cover = (slug: string, alt: string): Img => ({ src: `/images/collection/${slug}/cover.svg`, alt, width: 1200, height: 1500 })
+const photos: Record<string, { src: string; alt: string }> = {
+  'the-little-prince': { src: '/images/photos/book.jpg', alt: 'A book resting in the grass with flowers on its pages.' },
+  'clair-de-lune': { src: '/images/photos/piano.jpg', alt: 'Piano keys lit by warm light.' },
+  'pale-blue-dot': { src: '/images/photos/stars.jpg', alt: 'The Milky Way above the hills at night.' },
+  'titanic': { src: '/images/photos/cinema.jpg', alt: 'Red seats facing a cinema screen.' },
+  'spirited-away': { src: '/images/photos/cinema.jpg', alt: 'A cinema with red seats and a large screen.' },
+}
+const cover = (slug: string, alt: string): Img => ({ src: photos[slug]?.src ?? `/images/collection/${slug}/cover.svg`, alt: photos[slug]?.alt ?? alt, width: 1200, height: 1500 })
 const plate = (slug: string, alt: string, caption: string): Img => ({
   src: `/images/collection/${slug}/plate.svg`,
   alt,
@@ -126,6 +133,21 @@ export const collection: Item[] = [
       "Every frame is painted with so much care. My favourite moment is the quiet one: the train gliding over the water, and nobody saying anything at all.",
     ],
     gallery: [plate('spirited-away', 'A low horizon over still water with a row of lanterns.', 'the quiet scene')],
+  },
+  {
+    slug: 'titanic',
+    title: 'Titanic',
+    by: 'James Cameron',
+    year: 1997,
+    kind: 'Film',
+    summary: 'A sweeping story of love aboard an unforgettable voyage.',
+    bestWith: 'a cosy evening and something warm to drink',
+    cover: cover('titanic', 'Red seats facing a cinema screen.'),
+    note: [
+      'A chance meeting on a voyage becomes a story about love, courage and the moments that stay with us.',
+      'The grand ship and the ocean set the scene, but it is the people and the music that linger after the credits.',
+    ],
+    gallery: [],
   },
   {
     slug: 'interstellar',
