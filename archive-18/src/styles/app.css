@@ -1,0 +1,14 @@
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource/reenie-beanie/latin-400.css';
+@import '@fontsource/allura/latin-400.css';
+
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './home.css';
+@import './pages.css';
+@import './scrap.css';
+@import './transitions.css';

@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "archive-18",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "archive-18", "run", "dev", "--", "--port", "3018"],
+      "port": 3018
     }
   ]
 }
